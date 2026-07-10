@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen AI - Turn Images into CSS Art with Gemini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span class="logo-mark">z.<span class="logo-dot">ai</span></span>
+        <h1>Zen AI</h1>
+      </div>
+      <p class="tagline">Upload an image — Gemini generates CSS art that recreates it</p>
+    </header>
+
+    <section class="api-section">
+      <div class="input-group">
+        <label for="apiKey">Gemini API Key</label>
+        <div class="key-row">
+          <input type="password" id="apiKey" placeholder="Enter your Gemini API key..." autocomplete="off">
+          <button id="saveKey" class="btn-secondary">Save</button>
+        </div>
+        <p class="hint">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a></p>
+      </div>
+    </section>
+
+    <section class="main-area">
+      <div class="upload-panel" id="uploadPanel">
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-content" id="uploadContent">
+            <div class="upload-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="upload-text">Drop an image here or <span class="link">browse</span></p>
+            <p class="upload-hint">Supports JPG, PNG, WEBP</p>
+          </div>
+          <div class="upload-preview" id="uploadPreview" style="display:none;">
+            <img id="previewImage" alt="Uploaded image">
+            <button id="removeImage" class="btn-icon" title="Remove image">✕</button>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+      </div>
+
+      <div class="result-panel" id="resultPanel" style="display:none;">
+        <div class="preview-box">
+          <div class="preview-header">
+            <span>CSS Art Preview</span>
+            <button id="refreshPreview" class="btn-icon" title="Refresh preview">↻</button>
+          </div>
+          <div class="preview-frame" id="previewFrame">
+            <iframe id="resultIframe" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+        </div>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>Generated Code</span>
+            <div class="code-actions">
+              <button id="copyCode" class="btn-small">Copy</button>
+              <button id="downloadCode" class="btn-small">Download HTML</button>
+            </div>
+          </div>
+          <div class="code-body">
+            <pre><code id="codeOutput"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="action-bar" id="actionBar">
+      <button id="generateBtn" class="btn-primary" disabled>
+        <span class="btn-text">Generate CSS Art</span>
+        <span class="btn-loader" style="display:none;">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </span>
+      </button>
+    </div>
+
+    <section class="error-section" id="errorSection" style="display:none;">
+      <div class="error-box" id="errorBox">
+        <span class="error-icon">⚠</span>
+        <span id="errorMessage"></span>
+      </div>
+    </section>
+
+    <section class="history-section" id="historySection" style="display:none;">
+      <div class="history-header">
+        <h2>History</h2>
+        <button id="clearHistory" class="btn-small">Clear all</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <section class="examples-section" id="examplesSection">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Upload</h3>
+          <p>Drop any image — photo, logo, illustration, or sketch</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Analyze</h3>
+          <p>Gemini Vision AI studies every detail of your image</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Generate</h3>
+          <p>Pure HTML + CSS code is created to recreate it visually</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Preview</h3>
+          <p>See the CSS art rendering side by side, tweak and use it</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Built for hackathon · Powered by <a href="https://ai.google.dev/gemini-api" target="_blank">Gemini API</a></p>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
